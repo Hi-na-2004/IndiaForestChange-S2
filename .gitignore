@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+runs/
+model_ready/
+data/
+*.npy
+*.pt
+*.pth
+*.tif
+*.zip
+.ipynb_checkpoints/
+.DS_Store

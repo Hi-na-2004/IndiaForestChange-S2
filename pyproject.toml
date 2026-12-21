@@ -1,0 +1,9 @@
+[project]
+name = "forestchange"
+version = "0.1.0"
+description = "Bi-temporal Sentinel-2 deforestation detection for Indian forests"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,6 @@
+label_evidence,reviewed,candidates,real_clearing,no_clearing,unclear
+Deforestation (Hansen + S2),18,18,15,0,3
+Uncertain (S2 only),7,297,3,4,0
+Uncertain (Hansen only),5,32,0,3,2
+Uncertain (Hansen 2023),3,46,0,1,2
+Total,33,393,18,8,7

@@ -1,0 +1,4 @@
+model,forest_f1_val
+U-Net (ResNet-34),0.965
+DeepLabV3+ (ResNet-50),0.954
+YOLO26n-seg,0.902

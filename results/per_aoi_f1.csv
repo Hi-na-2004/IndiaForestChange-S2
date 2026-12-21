@@ -1,0 +1,11 @@
+model,init,hasdeo_mining,tamenglong_jhum,kodagu_western_ghats
+U-Net (ResNet-34),IN,0.917,0.913,0.787
+Siamese ConvLSTM U-Net,BR,0.905,0.916,0.796
+U-Net (ResNet-34),BR,0.896,0.908,0.787
+Siamese ConvLSTM U-Net,IN,0.854,0.902,0.757
+DeepLabV3+ (ResNet-50),BR,0.871,0.867,0.759
+DeepLabV3+ (ResNet-50),IN,0.867,0.867,0.753
+YOLO11n-seg,IN,0.865,0.841,0.736
+YOLO26n-seg,IN,0.863,0.840,0.721
+YOLO26n-seg,BR,0.809,0.853,0.718
+YOLOv8n-seg,IN,0.659,0.849,0.752

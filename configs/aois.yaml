@@ -1,0 +1,31 @@
+# 17 areas of interest, each a 25.6 km x 25.6 km box (100 tiles of 256 x 256 px at 10 m).
+# Whole areas go to one split, so no test pixel sits next to a training pixel.
+train:
+  - {state: Mizoram, area: Mamit, system: shifting cultivation}
+  - {state: Mizoram, area: Lawngtlai, system: shifting cultivation}
+  - {state: Mizoram, area: Champhai, system: shifting cultivation}
+  - {state: Nagaland, area: Mon, system: shifting cultivation}
+  - {state: Meghalaya, area: Garo Hills, system: shifting cultivation}
+  - {state: Arunachal Pradesh, area: Changlang, system: shifting cultivation}
+  - {state: Assam, area: Karbi Anglong, system: mixed forest}
+  - {state: Odisha, area: Keonjhar, system: mining}
+  - {state: Jharkhand, area: Karanpura, system: mining}
+  - {state: Chhattisgarh, area: Raigarh, system: mining}
+  - {state: Karnataka, area: Shivamogga, system: Western Ghats}
+  - {state: Kerala, area: Wayanad, system: Western Ghats}
+val:
+  - {state: Madhya Pradesh, area: Singrauli, system: mining}
+  - {state: Tripura, area: Dhalai, system: shifting cultivation}
+test:
+  - {state: Chhattisgarh, area: Hasdeo, system: mining}
+  - {state: Manipur, area: Tamenglong, system: shifting cultivation}
+  - {state: Karnataka, area: Kodagu, system: Western Ghats}
+
+imagery:
+  sensor: Sentinel-2 L2A
+  bands: [B02, B03, B04, B08, B11, B12]
+  before: [2023-11-01, 2024-01-31]
+  after: [2025-11-01, 2026-01-31]
+  composite: per-pixel median of up to 5 cloud-masked scenes (SCL mask)
+  tile_px: 256
+  pixel_m: 10

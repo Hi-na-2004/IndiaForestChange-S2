@@ -1,0 +1,5 @@
+split,aois,tiles,tiles_with_deforestation,deforestation_px_pct,ignored_px_pct
+train,12,934,791,1.66,2.89
+val,2,200,108,0.99,3.09
+test,3,300,168,0.56,1.40
+total,17,1434,1067,,

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code or dataset, please cite it as below."
+title: "IndiaForestChange-S2: bi-temporal Sentinel-2 deforestation detection in Indian forests"
+version: 0.1.0
+date-released: 2026-12-22
+license: MIT
+authors:
+  - family-names: Gautam
+    given-names: Heena
+    affiliation: "JSS Academy of Technical Education, Noida"
+  - family-names: Chaudhary
+    given-names: Eshika
+    affiliation: "JSS Academy of Technical Education, Noida"
+  - family-names: Sharma
+    given-names: Gaurisa
+    affiliation: "JSS Academy of Technical Education, Noida"
+  - family-names: Yadav
+    given-names: Anchal
+    affiliation: "JSS Academy of Technical Education, Noida"
+keywords: [deforestation, change detection, Sentinel-2, semantic segmentation, remote sensing, India]
