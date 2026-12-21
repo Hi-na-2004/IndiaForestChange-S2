@@ -1,5 +1,7 @@
 # IndiaForestChange-S2
 
+[![tests](https://github.com/Hi-na-2004/IndiaForestChange-S2/actions/workflows/tests.yml/badge.svg)](https://github.com/Hi-na-2004/IndiaForestChange-S2/actions/workflows/tests.yml)
+
 **Finding new forest clearings in India from two Sentinel-2 images taken two years apart.**
 
 This repository has the dataset description, the labelling rule, the training and
