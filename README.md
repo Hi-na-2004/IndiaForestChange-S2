@@ -6,7 +6,7 @@
 
 This repository has the dataset description, the labelling rule, the training and
 evaluation code, and the results of our study comparing six deep-learning models
-for deforestation detection in Indian forests. The paper has been submitted to
+for deforestation detection in Indian forests. The paper is prepared for submission to
 IEEE IATMSI 2027.
 
 ![U-Net predictions on two held-out test areas](assets/test_examples.png)
@@ -26,9 +26,10 @@ standard segmentation and YOLO models transfer to these landscapes.
   three test areas that were never seen in training.
 * **Brazil pre-training helped the change model:** the Siamese ConvLSTM U-Net went
   from F1 0.866 to **0.896** with Brazilian weights; for the other models the change
-  was about ±0.01, which is within single-run noise.
-* **Pixel models beat YOLO:** segmentation networks were 6–12 F1 points ahead of
-  YOLO11n / YOLO26n / YOLOv8n-seg, but the YOLO models are about 8× smaller.
+  was between −0.013 and +0.003, which is within single-run noise.
+* **Pixel models beat YOLO:** U-Net and the ConvLSTM U-Net were 6–12 F1 points ahead of
+  YOLO11n / YOLO26n / YOLOv8n-seg. DeepLabV3+ (about 0.85) was only about 2 points ahead
+  of the best YOLO model, which is about 8× smaller.
 * **Hardest terrain:** Western Ghats (Kodagu), F1 0.72–0.80, against >0.90 for
   mining and *jhum* areas.
 * **Label check:** all 15 readable "deforestation" polygons reviewed by hand in a
@@ -46,7 +47,7 @@ standard segmentation and YOLO models transfer to these landscapes.
 | Mask | 0 no deforestation · 1 deforestation · 255 ignore |
 | Split | by whole area: train 12 areas / 934 tiles, val 2 / 200, test 3 / 300 |
 
-**Test areas**, one per forest system: Hasdeo, Chhattisgarh (mining); Tamenglong,
+**Test areas**, one for each of three of the four forest systems (the Assam mixed-forest area is in training): Hasdeo, Chhattisgarh (mining); Tamenglong,
 Manipur (shifting cultivation); Kodagu, Karnataka (Western Ghats). Full list in
 [`configs/aois.yaml`](configs/aois.yaml), full datasheet in
 [`docs/datasheet.md`](docs/datasheet.md).
@@ -59,7 +60,7 @@ called deforestation only when **two independent sources agree**:
 1. It was forest at the first date (WorldCover tree cover or Hansen 2000 canopy
    ≥ 30 %, and NDVI ≥ 0.45).
 2. Sentinel-2 shows NBR down ≥ 0.15 **and** NDVI down ≥ 0.10.
-3. The change patch is > 0.2 ha and at least 30 % of it is within 30 m of Hansen
+3. The change patch is ≥ 0.2 ha and at least 30 % of it is within 30 m of Hansen
    2024–25 loss.
 
 Anything backed by only one source, Hansen 2023 loss, and cloud pixels are marked
