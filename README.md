@@ -154,11 +154,14 @@ docs/           datasheet
 notebooks/      the Kaggle notebooks used for the paper
 ```
 
-> **Note.** The paper's numbers come from the Kaggle notebooks (see
-> [`notebooks/`](notebooks)). `src/` is a cleaned-up, tested version of the
-> segmentation setup. Its ConvLSTM uses 3 × 3 gates by default (49.8 M parameters);
-> `--lstm-kernel 1` gives a lighter 27.3 M version closer to the size reported in the
-> paper.
+> **Note.** The paper's numbers come from the Kaggle notebooks in
+> [`notebooks/`](notebooks). `src/` is a cleaned-up, tested version of the segmentation
+> setup, not the exact notebook code. One known difference: the notebook's ConvLSTM
+> cells use 3 × 3 gates on feature maps with up to 128 channels and 1 × 1 gates on the
+> deeper 256- and 512-channel maps (28.8 M parameters in total, as in the paper), and
+> the shallowest level is fused by an absolute difference. `src/` uses 3 × 3 gates at
+> every level by default (49.8 M parameters); `--lstm-kernel 1` gives 27.3 M. Results
+> from `src/` are therefore not expected to match the paper's ConvLSTM numbers exactly.
 
 ## Limitations
 * Scores measure agreement with automatic labels, not field surveys, and the models
