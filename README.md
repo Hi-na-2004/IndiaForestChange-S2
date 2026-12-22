@@ -4,10 +4,10 @@
 
 **Finding new forest clearings in India from two Sentinel-2 images taken two years apart.**
 
-This repository has the dataset description, the labelling rule, the training and
-evaluation code, and the results of our study comparing six deep-learning models
-for deforestation detection in Indian forests. The paper is prepared for submission to
-IEEE IATMSI 2027.
+A research project: I built a new before/after Sentinel-2 dataset for Indian forests,
+designed the labelling rule, and compared six deep-learning models on areas they never
+saw in training. This repository has the dataset description, the labelling rule, the
+training and evaluation code, the notebooks and all results.
 
 ![U-Net predictions on two held-out test areas](assets/test_examples.png)
 *Held-out test tiles: a coal mine expanding into forest (top) and a hill-forest clearing
@@ -18,7 +18,7 @@ Most open deforestation datasets and models are built for the Brazilian Amazon.
 Indian forest loss looks different: shifting cultivation (*jhum*) in the north-east,
 open-cast coal and iron-ore mines in central India, and small clearings inside
 plantation mosaics in the Western Ghats. There was no labelled before/after
-Sentinel-2 dataset covering these, so we built one and used it to test how well
+Sentinel-2 dataset covering these, so I built one and used it to test how well
 standard segmentation and YOLO models transfer to these landscapes.
 
 ## Results at a glance
@@ -78,7 +78,7 @@ Anything backed by only one source, Hansen 2023 loss, and cloud pixels are marke
 
 **Brazil → India transfer.** U-Net and DeepLabV3+ were first trained on the 4-band
 (R, G, B, NIR) Amazon and Atlantic Forest masks of Bragagnolo et al. The first
-convolution is then rebuilt band by band for our 12 channels (SWIR gets the mean
+convolution is then rebuilt band by band for the 12 channels (SWIR gets the mean
 filter, weights halved for early fusion) and the output layer is reset, since the
 task changes from forest to forest *loss*.
 See [`src/forestchange/transfer.py`](src/forestchange/transfer.py).
@@ -152,16 +152,16 @@ scripts/        train.py, evaluate.py, plot_results.py
 configs/        the 17 areas and imagery settings
 results/        all result tables as CSV
 docs/           datasheet
-notebooks/      the Kaggle notebooks used for the paper
+notebooks/      the Kaggle notebooks behind the reported results
 ```
 
-> **Note.** The paper's numbers come from the Kaggle notebooks in
+> **Note.** The reported numbers come from the Kaggle notebooks in
 > [`notebooks/`](notebooks). `src/` is a cleaned-up, tested version of the segmentation
 > setup, not the exact notebook code, so a rerun with `src/` should land close to the
-> paper's numbers but not match them digit for digit. The model definitions follow the
+> reported numbers but not match them digit for digit. The model definitions follow the
 > notebook: the Siamese ConvLSTM U-Net uses 3 × 3 gates on feature maps with up to 128
 > channels, 1 × 1 gates on the deeper 256- and 512-channel maps, and an absolute
-> difference at the input level (28.8 M parameters, as in the paper). `--lstm-kernel 3`
+> difference at the input level (28.8 M parameters, as in the original runs). `--lstm-kernel 3`
 > or `--lstm-kernel 1` forces one gate size at every level.
 
 ## Limitations

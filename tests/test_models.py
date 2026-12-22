@@ -85,7 +85,7 @@ def test_dihedral_keeps_image_and_mask_aligned():
         assert (xa[0] == ya).all()
 
 
-def test_parameter_counts_match_paper():
+def test_parameter_counts_match_reported_models():
     millions = {n: round(count_parameters(build_model(n, encoder_weights=None)) / 1e6, 1)
                 for n in ("unet", "deeplabv3plus", "convlstm_unet")}
     assert millions == {"unet": 24.5, "deeplabv3plus": 26.7, "convlstm_unet": 28.8}

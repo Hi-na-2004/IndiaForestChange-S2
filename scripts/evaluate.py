@@ -1,7 +1,7 @@
 """Evaluate a trained model on the held-out test areas.
 
 The decision threshold is chosen on the validation split and then used
-unchanged on the test split, as in the paper.
+unchanged on the test split, as in the reported runs.
 
     python scripts/evaluate.py --data model_ready --model unet --weights runs/unet_in/best.pt
     # optional: per-area scores, given one area name per test tile
@@ -32,7 +32,7 @@ def main(argv=None) -> dict:
     ap.add_argument("--weights", required=True)
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--lstm-kernel", type=int, default=None,
-                    help="ConvLSTM gate kernel for every level (default: 3x3 up to 128 channels, 1x1 deeper, as in the paper)")
+                    help="ConvLSTM gate kernel for every level (default: 3x3 up to 128 channels, 1x1 deeper, as in the original runs)")
     ap.add_argument("--test-aoi", help="text file with one area name per test tile")
     ap.add_argument("--out", help="write the JSON report here")
     args = ap.parse_args(argv)

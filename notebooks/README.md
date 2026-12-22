@@ -1,6 +1,6 @@
 # Notebooks
 
-The experiments in the paper were run as Kaggle notebooks on one NVIDIA T4 GPU.
+The reported experiments were run as Kaggle notebooks on one NVIDIA T4 GPU.
 They are included here with outputs cleared (run them on Kaggle with the GPU T4 accelerator):
 
 | Notebook | What it does |

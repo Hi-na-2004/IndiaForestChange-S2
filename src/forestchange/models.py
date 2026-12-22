@@ -6,7 +6,7 @@
                      each date (6 channels); at every encoder level a ConvLSTM
                      cell reads the pair (before, after) as a 2-step sequence,
                      and its final state feeds a U-Net decoder. The raw-input
-                     level is fused by |after - before|. As in the paper's
+                     level is fused by |after - before|. As in the original
                      notebook, gates are 3x3 on maps with up to 128 channels
                      and 1x1 on the deeper 256/512-channel maps (28.8 M params).
 

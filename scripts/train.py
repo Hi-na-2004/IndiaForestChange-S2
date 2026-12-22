@@ -4,7 +4,7 @@
     python scripts/train.py --data model_ready --model convlstm_unet \
         --brazil-weights runs/brazil_unet.pt --out runs/convlstm_br
 
-Settings match the paper: AdamW, one-cycle LR (peak 1e-3), weight decay 1e-4,
+Settings match the reported runs: AdamW, one-cycle LR (peak 1e-3), weight decay 1e-4,
 flips and 90-degree rotations, up to 40 epochs, early stopping after 8 epochs
 without a better validation F1, weighted BCE (pos weight 10) + Dice, seed 42.
 """
@@ -53,7 +53,7 @@ def main(argv=None) -> dict:
     ap.add_argument("--patience", type=int, default=8)
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--lstm-kernel", type=int, default=None,
-                    help="ConvLSTM gate kernel for every level (default: 3x3 up to 128 channels, 1x1 deeper, as in the paper)")
+                    help="ConvLSTM gate kernel for every level (default: 3x3 up to 128 channels, 1x1 deeper, as in the original runs)")
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--weight-decay", type=float, default=1e-4)
     ap.add_argument("--pos-weight", type=float, default=10.0)

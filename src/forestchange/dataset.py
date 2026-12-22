@@ -46,7 +46,7 @@ class ForestChangeDataset(Dataset):
 
 
 def positive_weight(y: np.ndarray, cap: float = 10.0) -> float:
-    """Negative/positive ratio over labelled pixels, capped (the paper uses 10)."""
+    """Negative/positive ratio over labelled pixels, capped (the reported runs use 10)."""
     pos = np.count_nonzero(y == 1)
     neg = np.count_nonzero(y == 0)
     return float(min(cap, neg / max(pos, 1)))
