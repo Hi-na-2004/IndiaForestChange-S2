@@ -52,7 +52,8 @@ def main(argv=None) -> dict:
     ap.add_argument("--epochs", type=int, default=40)
     ap.add_argument("--patience", type=int, default=8)
     ap.add_argument("--batch-size", type=int, default=16)
-    ap.add_argument("--lstm-kernel", type=int, default=3, help="ConvLSTM gate kernel (1 = lighter model)")
+    ap.add_argument("--lstm-kernel", type=int, default=None,
+                    help="ConvLSTM gate kernel for every level (default: 3x3 up to 128 channels, 1x1 deeper, as in the paper)")
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--weight-decay", type=float, default=1e-4)
     ap.add_argument("--pos-weight", type=float, default=10.0)

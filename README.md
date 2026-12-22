@@ -73,7 +73,7 @@ Anything backed by only one source, Hansen 2023 loss, and cloud pixels are marke
 |---|---|---|---|
 | U-Net | ResNet-34 | early fusion: 12 channels in | 24.5 M |
 | DeepLabV3+ | ResNet-50 | early fusion | 26.7 M |
-| Siamese ConvLSTM U-Net | ResNet-34 (shared) | each date encoded separately; a ConvLSTM at every level reads (before, after) | see note |
+| Siamese ConvLSTM U-Net | ResNet-34 (shared) | each date encoded separately; a ConvLSTM at every level reads (before, after) | 28.8 M |
 | YOLOv8n / 11n / 26n-seg | – | 12-channel input, polygon labels | 2.9–3.4 M |
 
 **Brazil → India transfer.** U-Net and DeepLabV3+ were first trained on the 4-band
@@ -129,7 +129,7 @@ it is not used to rank them. All tables are also in [`results/`](results) as CSV
 ## Running the code
 ```bash
 pip install -r requirements.txt
-pytest                      # 23 tests: label rule, metrics, models, transfer, a 2-epoch training run
+pytest                      # 24 tests: label rule, metrics, models, transfer, a 2-epoch training run
 
 # train and evaluate on the model-ready export (folder with {train,val,test}_X.npy / _Y.npy)
 python scripts/train.py    --data model_ready --model unet --out runs/unet_in
@@ -157,12 +157,12 @@ notebooks/      the Kaggle notebooks used for the paper
 
 > **Note.** The paper's numbers come from the Kaggle notebooks in
 > [`notebooks/`](notebooks). `src/` is a cleaned-up, tested version of the segmentation
-> setup, not the exact notebook code. One known difference: the notebook's ConvLSTM
-> cells use 3 × 3 gates on feature maps with up to 128 channels and 1 × 1 gates on the
-> deeper 256- and 512-channel maps (28.8 M parameters in total, as in the paper), and
-> the shallowest level is fused by an absolute difference. `src/` uses 3 × 3 gates at
-> every level by default (49.8 M parameters); `--lstm-kernel 1` gives 27.3 M. Results
-> from `src/` are therefore not expected to match the paper's ConvLSTM numbers exactly.
+> setup, not the exact notebook code, so a rerun with `src/` should land close to the
+> paper's numbers but not match them digit for digit. The model definitions follow the
+> notebook: the Siamese ConvLSTM U-Net uses 3 × 3 gates on feature maps with up to 128
+> channels, 1 × 1 gates on the deeper 256- and 512-channel maps, and an absolute
+> difference at the input level (28.8 M parameters, as in the paper). `--lstm-kernel 3`
+> or `--lstm-kernel 1` forces one gate size at every level.
 
 ## Limitations
 * Scores measure agreement with automatic labels, not field surveys, and the models

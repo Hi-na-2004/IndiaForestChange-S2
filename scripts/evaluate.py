@@ -31,7 +31,8 @@ def main(argv=None) -> dict:
     ap.add_argument("--model", required=True, choices=["unet", "deeplabv3plus", "convlstm_unet"])
     ap.add_argument("--weights", required=True)
     ap.add_argument("--batch-size", type=int, default=16)
-    ap.add_argument("--lstm-kernel", type=int, default=3, help="ConvLSTM gate kernel (1 = lighter model)")
+    ap.add_argument("--lstm-kernel", type=int, default=None,
+                    help="ConvLSTM gate kernel for every level (default: 3x3 up to 128 channels, 1x1 deeper, as in the paper)")
     ap.add_argument("--test-aoi", help="text file with one area name per test tile")
     ap.add_argument("--out", help="write the JSON report here")
     args = ap.parse_args(argv)

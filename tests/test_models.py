@@ -4,7 +4,7 @@ import torch
 
 from forestchange.dataset import ForestChangeDataset, dihedral, positive_weight
 from forestchange.losses import BCEDiceLoss
-from forestchange.models import build_model, predict_proba
+from forestchange.models import build_model, count_parameters, predict_proba
 from forestchange.transfer import map_first_conv, transfer_weights
 
 import segmentation_models_pytorch as smp
@@ -83,3 +83,9 @@ def test_dihedral_keeps_image_and_mask_aligned():
     for k in range(8):
         xa, ya = dihedral(x, y, k)
         assert (xa[0] == ya).all()
+
+
+def test_parameter_counts_match_paper():
+    millions = {n: round(count_parameters(build_model(n, encoder_weights=None)) / 1e6, 1)
+                for n in ("unet", "deeplabv3plus", "convlstm_unet")}
+    assert millions == {"unet": 24.5, "deeplabv3plus": 26.7, "convlstm_unet": 28.8}

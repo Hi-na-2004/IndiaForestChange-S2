@@ -5,7 +5,10 @@
 * ``convlstm_unet``  Siamese ConvLSTM U-Net: one shared ResNet-34 encoder reads
                      each date (6 channels); at every encoder level a ConvLSTM
                      cell reads the pair (before, after) as a 2-step sequence,
-                     and its final state feeds a U-Net decoder.
+                     and its final state feeds a U-Net decoder. The raw-input
+                     level is fused by |after - before|. As in the paper's
+                     notebook, gates are 3x3 on maps with up to 128 channels
+                     and 1x1 on the deeper 256/512-channel maps (28.8 M params).
 
 All models return one logit map (N, 1, H, W) for the deforestation class.
 """
@@ -19,8 +22,10 @@ BANDS_PER_DATE = 6
 
 
 class ConvLSTMCell(nn.Module):
-    def __init__(self, channels: int, kernel_size: int = 3):
+    def __init__(self, channels: int, kernel_size: int | None = None):
         super().__init__()
+        if kernel_size is None:
+            kernel_size = 3 if channels <= 128 else 1
         self.channels = channels
         self.gates = nn.Conv2d(2 * channels, 4 * channels, kernel_size, padding=kernel_size // 2)
 
@@ -41,25 +46,25 @@ class ConvLSTMCell(nn.Module):
 
 class SiameseConvLSTMUNet(nn.Module):
     def __init__(self, encoder_name: str = "resnet34", encoder_weights: str | None = "imagenet",
-                 lstm_kernel: int = 3):
+                 lstm_kernel: int | None = None):
         super().__init__()
         base = smp.Unet(encoder_name, encoder_weights=encoder_weights,
                         in_channels=BANDS_PER_DATE, classes=1)
         self.encoder = base.encoder
         self.decoder = base.decoder
         self.segmentation_head = base.segmentation_head
-        # level 0 is the raw input; it gets no recurrent cell
+        # level 0 is the raw input; it is fused by absolute difference
         self.temporal = nn.ModuleList(ConvLSTMCell(c, lstm_kernel) for c in self.encoder.out_channels[1:])
 
     def forward(self, x):
         before, after = x[:, :BANDS_PER_DATE], x[:, BANDS_PER_DATE:]
         fb = self.encoder(before)
         fa = self.encoder(after)
-        fused = [fa[0]] + [cell.run([b, a]) for cell, b, a in zip(self.temporal, fb[1:], fa[1:])]
+        fused = [torch.abs(fa[0] - fb[0])] + [cell.run([b, a]) for cell, b, a in zip(self.temporal, fb[1:], fa[1:])]
         return self.segmentation_head(self.decoder(fused))
 
 
-def build_model(name: str, encoder_weights: str | None = "imagenet", lstm_kernel: int = 3) -> nn.Module:
+def build_model(name: str, encoder_weights: str | None = "imagenet", lstm_kernel: int | None = None) -> nn.Module:
     name = name.lower()
     if name == "unet":
         return smp.Unet("resnet34", encoder_weights=encoder_weights,
